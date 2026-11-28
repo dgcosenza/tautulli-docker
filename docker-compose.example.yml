@@ -1,0 +1,19 @@
+services:
+  tautulli:
+    image: dgcosenza/tautulli:latest
+    container_name: tautulli
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8181:8181"
+    environment:
+      TZ: "Etc/UTC"
+      TAUTULLI_PORT: "8181"
+    volumes:
+      - tautulli_config:/config
+
+volumes:
+  tautulli_config:
