@@ -49,8 +49,8 @@ A hardened, rootless multi-arch **Tautulli** monitoring, analytics, and notifica
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 64.4 MB, arm64: 196.1 MB` |
 | Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/tautulli@sha256:29cec84173ff524a2a32a4d724469763e8664dcd9d28628f4928d7b097811c20` |
-| GHCR mirror | `ghcr.io/dgcosenza/tautulli@sha256:29cec84173ff524a2a32a4d724469763e8664dcd9d28628f4928d7b097811c20` |
+| Published multi-arch digest | `dgcosenza/tautulli@sha256:12605ee90883e1366d1ee3fb8708dfd4579e34f730b8ef2f8aedcd61e22143ed` |
+| GHCR mirror | `ghcr.io/dgcosenza/tautulli@sha256:12605ee90883e1366d1ee3fb8708dfd4579e34f730b8ef2f8aedcd61e22143ed` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (24 upstream-unfixed) |
 <!-- versions:end -->
