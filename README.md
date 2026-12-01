@@ -33,7 +33,7 @@ A hardened, rootless multi-arch **Tautulli** monitoring, analytics, and notifica
 
 - **Docker Hub:** [`dgcosenza/tautulli`](https://hub.docker.com/r/dgcosenza/tautulli)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/tautulli`](https://github.com/dgcosenza/tautulli-docker/pkgs/container/tautulli) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/tautulli`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/tautulli`](https://gitlab.com/dgcosenza/containers/container_registry/13089919) (identical signed digest)
 - **Source Repository:** [`dgcosenza/tautulli-docker`](https://github.com/dgcosenza/tautulli-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened, rootless multi-arch **Tautulli** monitoring, analytics, and notifica
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/tautulli`), **GHCR** (`ghcr.io/dgcosenza/tautulli`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/tautulli`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -143,6 +145,8 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/tautulli-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/tautulli:latest
+
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/tautulli:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/tautulli:latest)
 
 gh attestation verify oci://ghcr.io/dgcosenza/tautulli:latest --owner dgcosenza
 ```
