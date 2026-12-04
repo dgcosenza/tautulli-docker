@@ -15,26 +15,13 @@ RUN apt-get update \
     && printf 'v%s\n' "${TAUTULLI_VERSION}" > /opt/tautulli/version.txt \
     && rm -rf /opt/tautulli/.git /opt/tautulli/.github
 
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG TAUTULLI_VERSION
 ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/tautulli-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="Tautulli Plex Analytics (Debian 13)" \
-      org.opencontainers.image.description="Hardened, rootless multi-arch Tautulli monitoring and analytics server for Plex Media Server on Debian 13 (trixie-slim), maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/tautulli" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${TAUTULLI_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="GPL-3.0-only AND MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.tautulli.upstream_version="${TAUTULLI_VERSION}"
 
 RUN apt-get update \
     && apt-get -y upgrade \
@@ -55,6 +42,19 @@ COPY --from=builder --chown=1000:1000 /opt/tautulli /opt/tautulli
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/tautulli-entrypoint
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/tautulli-healthcheck
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG TAUTULLI_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/tautulli-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TZ=Etc/UTC \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -71,3 +71,16 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
     CMD ["/usr/local/bin/tautulli-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/tautulli-entrypoint"]
+
+LABEL org.opencontainers.image.title="Tautulli Plex Analytics (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless multi-arch Tautulli monitoring and analytics server for Plex Media Server on Debian 13 (trixie-slim), maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/tautulli" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${TAUTULLI_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="GPL-3.0-only AND MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.tautulli.upstream_version="${TAUTULLI_VERSION}"
