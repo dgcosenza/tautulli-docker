@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [2.19.2] — 2026-12-12
+
+### Automated Daily Build
+- Verified components: Tautulli `2.19.2`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- CVEs resolved since previous scan: `CVE-2026-115791`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/tautulli@sha256:3c31438480daa7bcf5727a7824966bf45a4392b82aae196a3ef1a6f776f27672` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [2.19.2] — 2026-12-11
 
 ### Automated Daily Build
