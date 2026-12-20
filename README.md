@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--3.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/Tautulli/Tautulli/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/tautulli-docker?logo=github)](https://github.com/dgcosenza/tautulli-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A hardened, rootless multi-arch **Tautulli** monitoring, analytics, and notification container for Plex Media Server built from official tagged releases on **Debian 13 (`trixie-slim`) + Python 3.13**. Maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -71,6 +72,8 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 
 Pin production deployments by immutable digest: `dgcosenza/tautulli@sha256:<digest>` or `ghcr.io/dgcosenza/tautulli@sha256:<digest>`.
 
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ## Supported Architectures
 
 | Architecture | Status | Verification |
