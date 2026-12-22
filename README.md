@@ -51,10 +51,10 @@ A hardened, rootless multi-arch **Tautulli** monitoring, analytics, and notifica
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 67.6 MB, arm64: 195.7 MB` |
-| Last verified build (UTC) | `2026-12-21` |
-| Published multi-arch digest | `dgcosenza/tautulli@sha256:6ee6fe4a940f2a76c053fd88278771af6ae146699e75cf40a00443547566c8af` |
-| GHCR mirror | `ghcr.io/dgcosenza/tautulli@sha256:6ee6fe4a940f2a76c053fd88278771af6ae146699e75cf40a00443547566c8af` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/tautulli@sha256:6ee6fe4a940f2a76c053fd88278771af6ae146699e75cf40a00443547566c8af` |
+| Last verified build (UTC) | `2026-12-22` |
+| Published multi-arch digest | `dgcosenza/tautulli@sha256:edbb344c82b4a1cf119bcfd46c6d6f500fb1c09ea914b259df394a35965825d8` |
+| GHCR mirror | `ghcr.io/dgcosenza/tautulli@sha256:edbb344c82b4a1cf119bcfd46c6d6f500fb1c09ea914b259df394a35965825d8` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/tautulli@sha256:edbb344c82b4a1cf119bcfd46c6d6f500fb1c09ea914b259df394a35965825d8` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (28 upstream-unfixed) |
 <!-- versions:end -->
